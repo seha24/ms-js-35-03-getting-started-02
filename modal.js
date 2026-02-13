@@ -16,6 +16,13 @@ class Modal extends HTMLElement {
           opacity: 0;
           pointer-events: none;
         }
+
+        :host([opened]) #backdrop,
+        :host([opened]) #modal{
+          opacity: 1;
+          pointer-events: all;
+        }
+
           
         #modal{
           position: fixed;
@@ -73,6 +80,7 @@ class Modal extends HTMLElement {
     `;
   }
 
+  /*
   attributeChangedCallback(name, oldValue, newValue) {
     if (name === 'opened') {
       if (this.hasAttribute('opened')) {
@@ -88,6 +96,7 @@ class Modal extends HTMLElement {
   static get observedAttributes() {
     return ['opened'];
   }
+*/
 }
 
 customElements.define('uc-modal', Modal);
