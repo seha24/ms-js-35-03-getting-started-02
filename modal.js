@@ -24,10 +24,14 @@ class Modal extends HTMLElement {
           pointer-events: all;
         }
 
+        :host([opened]) #modal{
+          top:15vh;
+        }
+
           
         #modal{
           position: fixed;
-          top: 15vh;
+          top: 10vh;
           left: 25%;
           width: 50%;
           background: white;
@@ -39,15 +43,18 @@ class Modal extends HTMLElement {
           justify-content: space-between;
           opacity: 0;
           pointer-events: none;
+          transition: all 1.0s ease-out;
 
         }
 
         header{
           padding: 1rem;
+          border-bottom: 1px solid #ccc
         }
 
         ::slotted(h1){
           font-size: 1.25rem;
+          margin: 0;
         }  
 
 
@@ -90,10 +97,12 @@ class Modal extends HTMLElement {
       console.dir(slots[1].assignedNodes());
     });
 
+    const backdrop = this.shadowRoot.querySelector('#backdrop');
     const cancelButton = this.shadowRoot.getElementById('cancel-btn');
     const confirmButton = this.shadowRoot.querySelector('#confirm-btn');
 
     cancelButton.addEventListener('click', this._cancel.bind(this));
+    backdrop.addEventListener('click', this._cancel.bind(this));
     confirmButton.addEventListener('click', this._confirm.bind(this));
   }
 
