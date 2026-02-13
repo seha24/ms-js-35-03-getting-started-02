@@ -42,9 +42,14 @@ class Modal extends HTMLElement {
 
         }
 
-        #h1-header{
-          margin-left: 20px;
+        header{
+          padding: 1rem;
         }
+
+        ::slotted(h1){
+          font-size: 1.25rem;
+        }  
+
 
         #main{
           padding: 1rem;
@@ -66,11 +71,11 @@ class Modal extends HTMLElement {
 
       <div id="modal">
         <header id="h1-header">
-          <h1>Please confirm</h1>
+          <slot name="title">Please confirm Payment</slot>
         </header>
 
         <section id="main">
-          <slot></slot>
+          <slot"></slot>
         </section>
 
         <section id="actions">
