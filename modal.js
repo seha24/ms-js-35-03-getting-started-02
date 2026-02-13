@@ -5,7 +5,7 @@ class Modal extends HTMLElement {
     this.attachShadow({ mode: 'open' });
     this.shadowRoot.innerHTML = `
       <style>
-      
+
         #backdrop{
           position: fixed;
           top: 0;
@@ -21,17 +21,54 @@ class Modal extends HTMLElement {
             top: 15vh;
             left: 25%;
             width: 50%;
-            height: 30rem;
             background: white;
             z-index: 100;
             border-radius: 3px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.26)
-        }
-            
+            box-shadow: 0 2px 8px rgba(0,0,0,0.26);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+          }
+
+
+          #h1-header{
+            margin-left: 20px;
+          }
+
+
+          #main{
+            padding: 1rem;
+          }
+
+
+          #actions{
+            border-top: 1px solid #ccc;
+            padding: 1rem;
+            display: flex;
+            justify-content: flex-end;
+          }
+
+          #actions button{
+            margin: 0 0.25rem;
+          }
       </style>
 
       <div id="backdrop"></div>
-      <div id="modal"></div>
+
+      <div id="modal">
+        <header id="h1-header">
+          <h1>Please confirm</h1>
+        </header>
+
+        <section id="main">
+          <slot></slot>
+        </section>
+
+        <section id="actions">
+          <button>Cancel</button>
+          <button>Okay</button>
+        </section>
+      </div>
     
     `;
   }
