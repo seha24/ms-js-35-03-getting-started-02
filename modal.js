@@ -79,8 +79,8 @@ class Modal extends HTMLElement {
         </section>
 
         <section id="actions">
-          <button>Cancel</button>
-          <button>Okay</button>
+          <button id="cancel-btn">Cancel</button>
+          <button id="confirm-btn">Okay</button>
         </section>
       </div>
     `;
@@ -89,6 +89,12 @@ class Modal extends HTMLElement {
     slots[1].addEventListener('slotchange', (event) => {
       console.dir(slots[1].assignedNodes());
     });
+
+    const cancelButton = this.shadowRoot.getElementById('cancel-btn');
+    const confirmButton = this.shadowRoot.querySelector('#confirm-btn');
+
+    cancelButton.addEventListener('click', this._cancel.bind(this));
+    confirmButton.addEventListener('click', this._confirm.bind(this));
   }
 
   attributeChangedCallback(name, oldValue, newValue) {
@@ -112,6 +118,21 @@ class Modal extends HTMLElement {
   open() {
     this.setAttribute('opened', '');
     this.isOpen = true;
+  }
+
+  hide() {
+    if (this.hasAttribute('opened')) {
+      this.removeAttribute('opened');
+    }
+    this.isOpen = false;
+  }
+
+  _cancel() {
+    this.hide();
+  }
+
+  _confirm() {
+    this.hide();
   }
 }
 
